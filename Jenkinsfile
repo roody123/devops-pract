@@ -37,11 +37,22 @@ pipeline {
                 '''
             }
         }
+
+        stage('Deploy to Nginx') {
+            steps {
+                echo 'Выкладка собранного приложения на веб-сервер Nginx...'
+                sh '''
+                    rm -rf /var/www/carsharing/*
+                    cp -r dist/* /var/www/carsharing/
+                    echo "Деплой завершён! Сайт доступен на http://localhost:8081"
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Пайплайн завершён успешно: приложение готово к деплою!'
+            echo 'CI/CD пайплайн завершён успешно!'
         }
         failure {
             echo 'Ошибка на одном из этапов сборки!'
